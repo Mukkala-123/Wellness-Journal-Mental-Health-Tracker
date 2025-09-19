@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Wellness Journal{% endblock %}
+
+{% block content %}
+<!-- Welcome Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card bg-gradient-primary text-white">
+            <div class="card-body">
+                <h2 class="card-title">
+                    <i class="fas fa-sun"></i> Good {{ time_of_day }}, {{ current_user.username }}!
+                </h2>
+                <p class="card-text">
+                    How are you feeling today? Take a moment to check in with yourself.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-smile fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Today's Mood</h5>
+                {% if today_mood %}
+                    <p class="display-6">{{ today_mood.mood_emoji }}</p>
+                    <p class="text-muted">Score: {{ today_mood.mood_score }}/10</p>
+                    <a href="{{ url_for('mood_entry') }}" class="btn btn-outline-success">
+                        Update Mood
+                    </a>
+                {% else %}
+                    <p class="text-muted">No mood entry yet today</p>
+                    <a href="{{ url_for('mood_entry') }}" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Add Mood Entry
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-book fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Journal Entry</h5>
+                <p class="text-muted">Express your thoughts and feelings</p>
+                <a href="{{ url_for('journal') }}" class="btn btn-info">
+                    <i class="fas fa-plus"></i> New Entry
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <!-- Recent Moods -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-line text-success"></i> Recent Moods
+                </h5>
+                <a href="{{ url_for('mood_analytics') }}" class="btn btn-sm btn-outline-success">
+                    View All
+                </a>
+            </div>
+            <div class="card-body">
+                {% if recent_moods %}
+                    <div class="list-group list-group-flush">
+                        {% for mood in recent_moods %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fs-4">{{ mood.mood_emoji }}</span>
+                                <span class="ms-2">{{ mood.mood_score }}/10</span>
+                            </div>
+                            <small class="text-muted">
+                                {{ mood.created_at.strftime('%b %d') }}
+                            </small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No mood entries yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Journal Entries -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-book text-info"></i> Recent Journal Entries
+                </h5>
+                <a href="{{ url_for('journal_list') }}" class="btn btn-sm btn-outline-info">
+                    View All
+                </a>
+            </div>
+            <div class="card-body">
+                {% if recent_journals %}
+                    <div class="list-group list-group-flush">
+                        {% for entry in recent_journals %}
+                        <div class="list-group-item">
+                            <h6 class="mb-1">{{ entry.title }}</h6>
+                            <small class="text-muted">
+                                {{ entry.created_at.strftime('%b %d, %Y at %I:%M %p') }}
+                            </small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No journal entries yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Motivational Quote -->
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    <i class="fas fa-quote-left text-primary"></i> Daily Inspiration
+                </h5>
+                <blockquote class="blockquote mb-0">
+                    <p id="motivational-quote" class="mb-0">
+                        {{ quotes[0] }}
+                    </p>
+                </blockquote>
+                <button class="btn btn-outline-primary btn-sm mt-2" onclick="loadNewQuote()">
+                    <i class="fas fa-refresh"></i> New Quote
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function loadNewQuote() {
+    fetch('/api/random-quote')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('motivational-quote').textContent = data.quote;
+        })
+        .catch(error => console.error('Error loading quote:', error));
+}
+
+// Set time of day greeting
+document.addEventListener('DOMContentLoaded', function() {
+    const hour = new Date().getHours();
+    let timeOfDay = 'morning';
+    if (hour >= 12 && hour < 17) timeOfDay = 'afternoon';
+    if (hour >= 17) timeOfDay = 'evening';
+    
+    const greetingElement = document.querySelector('.card-title');
+    if (greetingElement) {
+        greetingElement.innerHTML = `<i class="fas fa-sun"></i> Good ${timeOfDay}, {{ current_user.username }}!`;
+    }
+});
+</script>
+{% endblock %}
+

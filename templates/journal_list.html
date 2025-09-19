@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Journal Entries - Wellness Journal{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="fas fa-book text-info"></i> My Journal Entries
+            </h2>
+            <a href="{{ url_for('journal') }}" class="btn btn-info">
+                <i class="fas fa-plus"></i> New Entry
+            </a>
+        </div>
+
+        {% if entries.items %}
+            <div class="row">
+                {% for entry in entries.items %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">{{ entry.title[:30] }}{% if entry.title|length > 30 %}...{% endif %}</h6>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" 
+                                        data-bs-toggle="dropdown">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#" onclick="viewEntry({{ entry.id }})">
+                                        <i class="fas fa-eye"></i> View
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="editEntry({{ entry.id }})">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('export_journal', entry_id=entry.id) }}">
+                                        <i class="fas fa-download"></i> Export PDF
+                                    </a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="#" onclick="deleteEntry({{ entry.id }})">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-muted">
+                                {{ entry.get_content()[:100] }}{% if entry.get_content()|length > 100 %}...{% endif %}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar"></i> {{ entry.created_at.strftime('%b %d, %Y') }}
+                                </small>
+                                {% if entry.is_private %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-lock"></i> Private
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-unlock"></i> Public
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            {% if entries.pages > 1 %}
+            <nav aria-label="Journal entries pagination">
+                <ul class="pagination justify-content-center">
+                    {% if entries.has_prev %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('journal_list', page=entries.prev_num) }}">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </a>
+                        </li>
+                    {% endif %}
+                    
+                    {% for page_num in entries.iter_pages() %}
+                        {% if page_num %}
+                            {% if page_num != entries.page %}
+                                <li class="page-item">
+                                    <a class="page-link" href="{{ url_for('journal_list', page=page_num) }}">{{ page_num }}</a>
+                                </li>
+                            {% else %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ page_num }}</span>
+                                </li>
+                            {% endif %}
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">...</span>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if entries.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('journal_list', page=entries.next_num) }}">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-book fa-5x text-muted mb-4"></i>
+                <h4 class="text-muted">No journal entries yet</h4>
+                <p class="text-muted">Start your wellness journey by writing your first entry.</p>
+                <a href="{{ url_for('journal') }}" class="btn btn-info btn-lg">
+                    <i class="fas fa-plus"></i> Write Your First Entry
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Entry Modal -->
+<div class="modal fade" id="entryModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="entryModalTitle">Journal Entry</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="entryModalContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a href="#" class="btn btn-info" id="editEntryBtn">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function viewEntry(entryId) {
+    // This would typically fetch the entry content via AJAX
+    // For now, we'll show a placeholder
+    document.getElementById('entryModalTitle').textContent = 'Journal Entry';
+    document.getElementById('entryModalContent').innerHTML = '<p>Loading entry content...</p>';
+    document.getElementById('editEntryBtn').href = '#';
+    
+    const modal = new bootstrap.Modal(document.getElementById('entryModal'));
+    modal.show();
+}
+
+function editEntry(entryId) {
+    // This would redirect to an edit page
+    window.location.href = '/journal/edit/' + entryId;
+}
+
+function deleteEntry(entryId) {
+    if (confirm('Are you sure you want to delete this journal entry? This action cannot be undone.')) {
+        // This would typically make a DELETE request
+        console.log('Delete entry:', entryId);
+        // For now, just show an alert
+        alert('Delete functionality would be implemented here');
+    }
+}
+</script>
+{% endblock %}
+

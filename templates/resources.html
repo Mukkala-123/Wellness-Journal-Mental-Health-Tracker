@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block title %}Mental Health Resources - Wellness Journal{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-heart-pulse text-danger"></i> Mental Health Resources
+        </h2>
+        <p class="lead text-muted">
+            Your mental health matters. Here are some resources to support you on your wellness journey.
+        </p>
+    </div>
+</div>
+
+<!-- Emergency Resources -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="alert alert-danger">
+            <h4 class="alert-heading">
+                <i class="fas fa-exclamation-triangle"></i> In Crisis?
+            </h4>
+            <p class="mb-0">
+                If you're having thoughts of self-harm or suicide, please reach out for help immediately.
+                You are not alone, and there are people who want to help you.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Resources Grid -->
+<div class="row">
+    {% for resource in resources %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 {% if resource.is_emergency %}border-danger{% else %}border-0 shadow-sm{% endif %}">
+            <div class="card-header {% if resource.is_emergency %}bg-danger text-white{% else %}bg-light{% endif %}">
+                <h5 class="mb-0">
+                    {% if resource.is_emergency %}
+                        <i class="fas fa-phone"></i>
+                    {% else %}
+                        <i class="fas fa-heart"></i>
+                    {% endif %}
+                    {{ resource.title }}
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ resource.description }}</p>
+                <div class="mb-2">
+                    <span class="badge {% if resource.is_emergency %}bg-danger{% else %}bg-primary{% endif %}">
+                        {{ resource.category }}
+                    </span>
+                </div>
+                {% if resource.url %}
+                    <a href="{{ resource.url }}" target="_blank" class="btn {% if resource.is_emergency %}btn-danger{% else %}btn-primary{% endif %}">
+                        <i class="fas fa-external-link-alt"></i> Visit Resource
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Self-Care Tips -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-spa text-success"></i> Self-Care Tips
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Daily Practices</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Morning routine:</strong> Start your day with intention
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Mindful breathing:</strong> Take 5 deep breaths when stressed
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Gratitude practice:</strong> Write down 3 things you're grateful for
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Physical activity:</strong> Even a 10-minute walk helps
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Digital detox:</strong> Take breaks from screens
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>When You're Struggling</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Reach out:</strong> Talk to someone you trust
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Professional help:</strong> Consider therapy or counseling
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Be patient:</strong> Healing takes time
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Small steps:</strong> Focus on one thing at a time
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i> 
+                                <strong>Self-compassion:</strong> Be kind to yourself
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Wellness Activities -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-leaf text-success"></i> Wellness Activities
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-yoga fa-3x text-success mb-2"></i>
+                            <h6>Meditation</h6>
+                            <p class="text-muted small">Practice mindfulness and inner peace</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-running fa-3x text-primary mb-2"></i>
+                            <h6>Exercise</h6>
+                            <p class="text-muted small">Physical activity for mental health</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-book fa-3x text-info mb-2"></i>
+                            <h6>Reading</h6>
+                            <p class="text-muted small">Escape into a good book</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-music fa-3x text-warning mb-2"></i>
+                            <h6>Music</h6>
+                            <p class="text-muted small">Listen to uplifting or calming music</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Crisis Information -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-phone-alt"></i> Crisis Support
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>National Suicide Prevention Lifeline</h5>
+                        <p class="mb-2">
+                            <strong>Call:</strong> 988 (24/7)
+                        </p>
+                        <p class="mb-2">
+                            <strong>Text:</strong> 988 (24/7)
+                        </p>
+                        <p class="text-muted">
+                            Free, confidential support for people in distress and prevention resources.
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Crisis Text Line</h5>
+                        <p class="mb-2">
+                            <strong>Text:</strong> HOME to 741741
+                        </p>
+                        <p class="text-muted">
+                            Free, 24/7 crisis support via text message.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Add some interactivity to resource cards
+document.addEventListener('DOMContentLoaded', function() {
+    const resourceCards = document.querySelectorAll('.card');
+    
+    resourceCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            if (!this.classList.contains('border-danger')) {
+                this.style.transform = 'translateY(-3px)';
+                this.style.transition = 'transform 0.2s ease';
+                this.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+            }
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            if (!this.classList.contains('border-danger')) {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+

@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}New Journal Entry - Wellness Journal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-book"></i> New Journal Entry
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <!-- Title -->
+                    <div class="mb-4">
+                        <label for="title" class="form-label h5">Entry Title</label>
+                        <input type="text" class="form-control" id="title" name="title" 
+                               placeholder="What's on your mind today?" required>
+                    </div>
+
+                    <!-- Rich Text Editor -->
+                    <div class="mb-4">
+                        <label for="content" class="form-label h5">Your Thoughts</label>
+                        <div class="rich-text-editor">
+                            <div class="editor-toolbar mb-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText('bold')">
+                                    <i class="fas fa-bold"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText('italic')">
+                                    <i class="fas fa-italic"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText('underline')">
+                                    <i class="fas fa-underline"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertEmoji()">
+                                    <i class="fas fa-smile"></i> Emoji
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertBulletList()">
+                                    <i class="fas fa-list-ul"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertNumberedList()">
+                                    <i class="fas fa-list-ol"></i>
+                                </button>
+                            </div>
+                            <textarea class="form-control" id="content" name="content" rows="12" 
+                                      placeholder="Express your thoughts, feelings, and experiences here. This is your safe space to be completely honest with yourself."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Settings -->
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="is_private" name="is_private" checked>
+                            <label class="form-check-label" for="is_private">
+                                <i class="fas fa-lock"></i> Keep this entry private (recommended)
+                            </label>
+                        </div>
+                        <small class="text-muted">
+                            Private entries are encrypted and only accessible to you.
+                        </small>
+                    </div>
+
+                    <!-- Journal Prompts -->
+                    <div class="mb-4">
+                        <div class="card bg-light">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-lightbulb text-warning"></i> Journal Prompts
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted mb-2">Need some inspiration? Try these prompts:</p>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <button type="button" class="btn btn-sm btn-outline-primary mb-1 w-100" 
+                                                onclick="insertPrompt('What am I grateful for today?')">
+                                            Gratitude
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-primary mb-1 w-100" 
+                                                onclick="insertPrompt('What challenges did I face today?')">
+                                            Challenges
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-primary mb-1 w-100" 
+                                                onclick="insertPrompt('What made me smile today?')">
+                                            Joy
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <button type="button" class="btn btn-sm btn-outline-primary mb-1 w-100" 
+                                                onclick="insertPrompt('How am I feeling right now?')">
+                                            Feelings
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-primary mb-1 w-100" 
+                                                onclick="insertPrompt('What did I learn about myself today?')">
+                                            Self-Discovery
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-primary mb-1 w-100" 
+                                                onclick="insertPrompt('What do I need to let go of?')">
+                                            Letting Go
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-info btn-lg">
+                            <i class="fas fa-save"></i> Save Entry
+                        </button>
+                        <a href="{{ url_for('journal_list') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Writing Tips -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-pen text-primary"></i> Writing Tips
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Getting Started:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> Write freely without judgment</li>
+                            <li><i class="fas fa-check text-success"></i> Focus on your feelings, not just events</li>
+                            <li><i class="fas fa-check text-success"></i> Be honest with yourself</li>
+                            <li><i class="fas fa-check text-success"></i> Don't worry about grammar or structure</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Reflection Questions:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> What patterns do I notice?</li>
+                            <li><i class="fas fa-check text-success"></i> What am I proud of today?</li>
+                            <li><i class="fas fa-check text-success"></i> What would I do differently?</li>
+                            <li><i class="fas fa-check text-success"></i> How can I be kinder to myself?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function formatText(command) {
+    document.execCommand(command, false, null);
+    document.getElementById('content').focus();
+}
+
+function insertEmoji() {
+    const emojis = ['😊', '😢', '😔', '😐', '🙂', '😄', '🤗', '😌', '😴', '🤔', '😤', '😌', '❤️', '🌟', '🌈', '🦋'];
+    const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+    insertText(emoji);
+}
+
+function insertBulletList() {
+    insertText('• ');
+}
+
+function insertNumberedList() {
+    insertText('1. ');
+}
+
+function insertPrompt(prompt) {
+    const textarea = document.getElementById('content');
+    const currentText = textarea.value;
+    const newText = currentText + (currentText ? '\n\n' : '') + prompt + '\n';
+    textarea.value = newText;
+    textarea.focus();
+    textarea.setSelectionRange(newText.length, newText.length);
+}
+
+function insertText(text) {
+    const textarea = document.getElementById('content');
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const currentText = textarea.value;
+    const newText = currentText.substring(0, start) + text + currentText.substring(end);
+    
+    textarea.value = newText;
+    textarea.focus();
+    textarea.setSelectionRange(start + text.length, start + text.length);
+}
+
+// Auto-save functionality
+let autoSaveTimeout;
+document.getElementById('content').addEventListener('input', function() {
+    clearTimeout(autoSaveTimeout);
+    autoSaveTimeout = setTimeout(function() {
+        // Auto-save could be implemented here
+        console.log('Auto-save triggered');
+    }, 30000); // Auto-save every 30 seconds
+});
+</script>
+{% endblock %}
+

@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Mood Entry - Wellness Journal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-smile"></i> How are you feeling today?
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <!-- Mood Score -->
+                    <div class="mb-4">
+                        <label class="form-label h5">Rate your mood (1-10)</label>
+                        <div class="row">
+                            <div class="col-2">
+                                <label class="form-label text-muted">Very Low</label>
+                            </div>
+                            <div class="col-8">
+                                <input type="range" class="form-range" id="mood_score" name="mood_score" 
+                                       min="1" max="10" value="5" oninput="updateMoodDisplay()">
+                            </div>
+                            <div class="col-2">
+                                <label class="form-label text-muted">Very High</label>
+                            </div>
+                        </div>
+                        <div class="text-center mt-2">
+                            <span class="badge bg-primary fs-6" id="mood_score_display">5</span>
+                        </div>
+                    </div>
+
+                    <!-- Emoji Selector -->
+                    <div class="mb-4">
+                        <label class="form-label h5">Choose an emoji that represents your mood</label>
+                        <div class="emoji-selector">
+                            <div class="row g-2">
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji1" value="😢" checked>
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji1">😢</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji2" value="😔">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji2">😔</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji3" value="😐">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji3">😐</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji4" value="🙂">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji4">🙂</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji5" value="😊">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji5">😊</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji6" value="😄">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji6">😄</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji7" value="🤗">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji7">🤗</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji8" value="😌">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji8">😌</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji9" value="😴">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji9">😴</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji10" value="🤔">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji10">🤔</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji11" value="😤">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji11">😤</label>
+                                </div>
+                                <div class="col-2">
+                                    <input type="radio" class="btn-check" name="mood_emoji" id="emoji12" value="😌">
+                                    <label class="btn btn-outline-secondary emoji-btn" for="emoji12">😌</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="mb-4">
+                        <label for="notes" class="form-label h5">Additional notes (optional)</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3" 
+                                  placeholder="What's contributing to your mood today? Any thoughts you'd like to share?"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-save"></i> Save Mood Entry
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Mood Tips -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb text-warning"></i> Mood Tips
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>If you're feeling low:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> Take deep breaths</li>
+                            <li><i class="fas fa-check text-success"></i> Go for a short walk</li>
+                            <li><i class="fas fa-check text-success"></i> Listen to calming music</li>
+                            <li><i class="fas fa-check text-success"></i> Practice gratitude</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>If you're feeling great:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> Share your positivity</li>
+                            <li><i class="fas fa-check text-success"></i> Help someone else</li>
+                            <li><i class="fas fa-check text-success"></i> Celebrate small wins</li>
+                            <li><i class="fas fa-check text-success"></i> Plan something fun</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function updateMoodDisplay() {
+    const slider = document.getElementById('mood_score');
+    const display = document.getElementById('mood_score_display');
+    display.textContent = slider.value;
+    
+    // Update emoji based on score
+    const score = parseInt(slider.value);
+    let emojiId = 'emoji3'; // Default to neutral
+    
+    if (score <= 2) emojiId = 'emoji1';
+    else if (score <= 4) emojiId = 'emoji2';
+    else if (score <= 6) emojiId = 'emoji3';
+    else if (score <= 8) emojiId = 'emoji4';
+    else emojiId = 'emoji5';
+    
+    document.getElementById(emojiId).checked = true;
+}
+
+// Auto-update emoji when slider changes
+document.getElementById('mood_score').addEventListener('input', updateMoodDisplay);
+
+// Update slider when emoji is selected
+document.querySelectorAll('input[name="mood_emoji"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        const emoji = this.value;
+        let score = 5; // Default
+        
+        if (emoji === '😢' || emoji === '😔') score = 2;
+        else if (emoji === '😐') score = 5;
+        else if (emoji === '🙂') score = 7;
+        else if (emoji === '😊' || emoji === '😄') score = 9;
+        
+        document.getElementById('mood_score').value = score;
+        updateMoodDisplay();
+    });
+});
+</script>
+{% endblock %}
+
